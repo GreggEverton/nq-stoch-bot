@@ -1,0 +1,64 @@
+2026-05-27 08:33:38,094 [INFO] bot: ============================================================
+2026-05-27 08:33:38,094 [INFO] bot: NQ Stochastic Slow Trading Bot
+2026-05-27 08:33:38,094 [INFO] bot: Strategy: Stoch Slow (14,3,3)
+2026-05-27 08:33:38,094 [INFO] bot: OB/OS: 80.0/20.0
+2026-05-27 08:33:38,094 [INFO] bot: Instrument: CME:NQM6
+2026-05-27 08:33:38,094 [INFO] bot: Contracts: 1
+2026-05-27 08:33:38,094 [INFO] bot: Timeframe: 60s
+2026-05-27 08:33:38,094 [INFO] bot: Risk management: DISABLED
+2026-05-27 08:33:38,094 [INFO] bot: ============================================================
+2026-05-27 08:33:38,095 [ERROR] bot: 
+============================================================
+2026-05-27 08:33:38,095 [ERROR] bot: SETUP REQUIRED
+2026-05-27 08:33:38,095 [ERROR] bot: RithmicDotNetAdapter is not implemented yet. Use the official R | API+.NET sample flow in the bundled package as the basis for a Windows/.NET bridge.
+2026-05-27 08:33:38,095 [ERROR] bot: ============================================================
+
+2026-05-27 08:33:38,095 [INFO] bot: Shutting down...
+2026-05-27 08:33:38,095 [INFO] bot: Session stats: 0 bars processed, 0 trades executed
+2026-05-27 08:33:38,095 [INFO] bot: Bot stopped.
+2026-05-27 08:34:56,631 [INFO] bot: ============================================================
+2026-05-27 08:34:56,631 [INFO] bot: NQ Stochastic Slow Trading Bot
+2026-05-27 08:34:56,631 [INFO] bot: Strategy: Stoch Slow (14,3,3)
+2026-05-27 08:34:56,631 [INFO] bot: OB/OS: 80.0/20.0
+2026-05-27 08:34:56,631 [INFO] bot: Instrument: CME:NQM6
+2026-05-27 08:34:56,631 [INFO] bot: Contracts: 1
+2026-05-27 08:34:56,631 [INFO] bot: Timeframe: 60s
+2026-05-27 08:34:56,631 [INFO] bot: Broker backend: stub
+2026-05-27 08:34:56,631 [INFO] bot: Risk management: DISABLED
+2026-05-27 08:34:56,631 [INFO] bot: ============================================================
+2026-05-27 08:34:56,632 [WARNING] broker_adapter: Stub broker connected. No live market data or order routing is available in this mode.
+2026-05-27 08:34:56,632 [WARNING] broker_adapter: Stub broker cannot subscribe to market data.
+2026-05-27 08:35:11,483 [INFO] bot: Shutting down...
+2026-05-27 08:35:11,483 [INFO] bot: Session stats: 0 bars processed, 0 trades executed
+2026-05-27 08:35:11,483 [INFO] bot: Bot stopped.
+2026-05-27 09:07:28,560 [INFO] bot: ============================================================
+2026-05-27 09:07:28,560 [INFO] bot: NQ Stochastic Slow Trading Bot
+2026-05-27 09:07:28,560 [INFO] bot: Strategy: Stoch Slow (14,3,3)
+2026-05-27 09:07:28,560 [INFO] bot: OB/OS: 80.0/20.0
+2026-05-27 09:07:28,561 [INFO] bot: Instrument: CME:NQM6
+2026-05-27 09:07:28,561 [INFO] bot: Contracts: 1
+2026-05-27 09:07:28,561 [INFO] bot: Timeframe: 60s
+2026-05-27 09:07:28,561 [INFO] bot: Broker backend: stub
+2026-05-27 09:07:28,561 [INFO] bot: Risk management: DISABLED
+2026-05-27 09:07:28,561 [INFO] bot: ============================================================
+2026-05-27 09:07:28,561 [WARNING] broker_adapter: Stub broker connected. No live market data or order routing is available in this mode.
+2026-05-27 09:07:28,561 [WARNING] broker_adapter: Stub broker cannot subscribe to market data.
+2026-05-27 09:07:43,429 [INFO] bot: Shutting down...
+2026-05-27 09:07:43,429 [INFO] bot: Session stats: 0 bars processed, 0 trades executed
+2026-05-27 09:07:43,430 [INFO] bot: Bot stopped.
+2026-05-27 09:23:29,783 [INFO] bot: ============================================================
+2026-05-27 09:23:29,783 [INFO] bot: NQ Stochastic Slow Trading Bot
+2026-05-27 09:23:29,784 [INFO] bot: Strategy: Stoch Slow (14,3,3)
+2026-05-27 09:23:29,784 [INFO] bot: OB/OS: 80.0/20.0
+2026-05-27 09:23:29,784 [INFO] bot: Instrument: CME:NQM6
+2026-05-27 09:23:29,784 [INFO] bot: Contracts: 1
+2026-05-27 09:23:29,784 [INFO] bot: Timeframe: 60s
+2026-05-27 09:23:29,784 [INFO] bot: Broker backend: stub
+2026-05-27 09:23:29,784 [INFO] bot: Risk: SL=40t, MaxLoss=$500.0, MaxTrades=20, MaxHold=60m
+2026-05-27 09:23:29,784 [INFO] bot: ============================================================
+2026-05-27 09:23:29,784 [WARNING] broker_adapter: Stub broker connected. No live market data or order routing is available in this mode.
+2026-05-27 09:23:29,784 [WARNING] broker_adapter: Stub broker cannot subscribe to market data.
+2026-05-27 09:23:39,685 [INFO] bot: Shutting down...
+2026-05-27 09:23:39,685 [INFO] bot: Session stats: 0 bars processed, 0 trades executed
+2026-05-27 09:23:39,686 [INFO] bot: Risk stats: daily PnL=$0.00, trades=0
+2026-05-27 09:23:39,686 [INFO] bot: Bot stopped.

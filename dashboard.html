@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NQ Stoch Bot — Dashboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; color: #e0e0e0; font-family: 'JetBrains Mono', 'Fira Code', monospace; padding: 20px; }
+.header { text-align: center; margin-bottom: 24px; }
+.header h1 { color: #00d4ff; font-size: 1.5em; }
+.header .subtitle { color: #666; font-size: 0.85em; margin-top: 4px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; margin: 0 auto; }
+.card { background: #12121a; border: 1px solid #1e1e2e; border-radius: 8px; padding: 16px; }
+.card h2 { color: #00d4ff; font-size: 0.9em; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.stat { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.stat .label { color: #888; }
+.stat .value { font-weight: bold; }
+.long { color: #00ff88; }
+.short { color: #ff4444; }
+.flat { color: #888; }
+.positive { color: #00ff88; }
+.negative { color: #ff4444; }
+.neutral { color: #ffaa00; }
+.stoch-bar { background: #1e1e2e; height: 20px; border-radius: 4px; overflow: hidden; margin: 4px 0; position: relative; }
+.stoch-bar .fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+.stoch-bar .marker { position: absolute; top: 0; height: 100%; width: 2px; background: rgba(255,255,255,0.3); }
+.signal-list { max-height: 300px; overflow-y: auto; }
+.signal-item { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid #1a1a2a; font-size: 0.85em; }
+.signal-item .time { color: #666; min-width: 70px; }
+.signal-item .type { min-width: 50px; font-weight: bold; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.status-dot.connected { background: #00ff88; box-shadow: 0 0 6px #00ff88; }
+.status-dot.disconnected { background: #ff4444; }
+.full-width { grid-column: 1 / -1; }
+.backtest-summary { background: #0f1a0f; border-color: #1a3a1a; }
+.zone-label { padding: 2px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; }
+.zone-overbought { background: rgba(255,68,68,0.2); color: #ff4444; }
+.zone-oversold { background: rgba(0,255,136,0.2); color: #00ff88; }
+.zone-neutral { background: rgba(255,170,0,0.2); color: #ffaa00; }
+#lastUpdate { color: #444; font-size: 0.75em; text-align: center; margin-top: 16px; }
+
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🤖 NQ STOCHASTIC SLOW BOT</h1>
+  <div class="subtitle">E-mini Nasdaq | Stoch (14,3,3) | 1-Min</div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Connection</h2>
+    <div class="stat">
+      <span class="label">Status</span>
+      <span class="value" id="connStatus"><span class="status-dot disconnected"></span>Waiting...</span>
+    </div>
+    <div class="stat">
+      <span class="label">Time (UTC)</span>
+      <span class="value" id="utcTime">--:--:--</span>
+    </div>
+    <div class="stat">
+      <span class="label">Bars Processed</span>
+      <span class="value" id="barsCount">0</span>
+    </div>
+    <div class="stat">
+      <span class="label">Trades Today</span>
+      <span class="value" id="tradesCount">0</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Position</h2>
+    <div class="stat">
+      <span class="label">Side</span>
+      <span class="value flat" id="posSide">FLAT</span>
+    </div>
+    <div class="stat">
+      <span class="label">Entry Price</span>
+      <span class="value" id="entryPrice">—</span>
+    </div>
+    <div class="stat">
+      <span class="label">Last Price</span>
+      <span class="value" id="lastPrice">—</span>
+    </div>
+    <div class="stat">
+      <span class="label">Unrealized P&L</span>
+      <span class="value" id="unrealPnl">$0.00</span>
+    </div>
+  </div>
+
+  <div class="card full-width">
+    <h2>Stochastic Slow (14,3,3)</h2>
+    <div class="stat">
+      <span class="label">%K</span>
+      <span class="value" id="kValue">—</span>
+    </div>
+    <div class="stoch-bar">
+      <div class="fill" id="kBar" style="width:50%; background: #ffaa00;"></div>
+      <div class="marker" style="left:20%;" title="Oversold (20)"></div>
+      <div class="marker" style="left:80%;" title="Overbought (80)"></div>
+    </div>
+    <div class="stat">
+      <span class="label">%D</span>
+      <span class="value" id="dValue">—</span>
+    </div>
+    <div class="stoch-bar">
+      <div class="fill" id="dBar" style="width:50%; background: #ffaa00;"></div>
+      <div class="marker" style="left:20%;"></div>
+      <div class="marker" style="left:80%;"></div>
+    </div>
+    <div class="stat" style="margin-top:8px;">
+      <span class="label">Zone</span>
+      <span id="zoneLabel" class="zone-label zone-neutral">NEUTRAL</span>
+    </div>
+  </div>
+
+  <div class="card full-width">
+    <h2>Recent Signals</h2>
+    <div class="signal-list" id="signalList">
+      <div style="color:#444; padding:20px; text-align:center;">Waiting for signals...</div>
+    </div>
+  </div>
+
+  <div class="card full-width backtest-summary" id="backtestCard" style="display:none;">
+    <h2>📊 Backtest Results (Last 30 Days)</h2>
+    <div class="stat"><span class="label">Total P&L</span><span class="value positive" id="btPnl">—</span></div>
+    <div class="stat"><span class="label">Win Rate</span><span class="value" id="btWinRate">—</span></div>
+    <div class="stat"><span class="label">Total Trades</span><span class="value" id="btTrades">—</span></div>
+    <div class="stat"><span class="label">Profit Factor</span><span class="value" id="btPF">—</span></div>
+    <div class="stat"><span class="label">Max Drawdown</span><span class="value negative" id="btDD">—</span></div>
+    <div class="stat"><span class="label">Avg Bars Held</span><span class="value" id="btBars">—</span></div>
+  </div>
+</div>
+
+<div id="lastUpdate">Dashboard ready — connect bot to see live data</div>
+
+<script>
+// Update clock
+setInterval(() => {
+  const now = new Date();
+  document.getElementById('utcTime').textContent =
+    now.toISOString().slice(11, 19);
+}, 1000);
+
+// This dashboard reads from a status.json file that the bot writes periodically
+// In production, replace with WebSocket or SSE connection
+async function pollStatus() {
+  try {
+    const resp = await fetch('status.json?' + Date.now());
+    if (!resp.ok) return;
+    const data = await resp.json();
+    updateDashboard(data);
+  } catch(e) { /* Bot not running yet */ }
+}
+
+function updateDashboard(data) {
+  // Connection
+  const dot = data.connected
+    ? '<span class="status-dot connected"></span>Connected'
+    : '<span class="status-dot disconnected"></span>Disconnected';
+  document.getElementById('connStatus').innerHTML = dot;
+  document.getElementById('barsCount').textContent = data.bars || 0;
+  document.getElementById('tradesCount').textContent = data.trades || 0;
+
+  // Position
+  const pos = data.position || 'FLAT';
+  const posEl = document.getElementById('posSide');
+  posEl.textContent = pos;
+  posEl.className = 'value ' + pos.toLowerCase();
+
+  document.getElementById('entryPrice').textContent =
+    data.entry_price ? data.entry_price.toFixed(2) : '—';
+  document.getElementById('lastPrice').textContent =
+    data.last_price ? data.last_price.toFixed(2) : '—';
+
+  const pnl = data.unrealized_pnl || 0;
+  const pnlEl = document.getElementById('unrealPnl');
+  pnlEl.textContent = '$' + pnl.toFixed(2);
+  pnlEl.className = 'value ' + (pnl > 0 ? 'positive' : pnl < 0 ? 'negative' : '');
+
+  // Stochastic
+  if (data.k !== undefined) {
+    document.getElementById('kValue').textContent = data.k.toFixed(2);
+    document.getElementById('dValue').textContent = data.d.toFixed(2);
+    document.getElementById('kBar').style.width = data.k + '%';
+    document.getElementById('dBar').style.width = data.d + '%';
+
+    const kColor = data.k > 80 ? '#ff4444' : data.k < 20 ? '#00ff88' : '#ffaa00';
+    const dColor = data.d > 80 ? '#ff4444' : data.d < 20 ? '#00ff88' : '#ffaa00';
+    document.getElementById('kBar').style.background = kColor;
+    document.getElementById('dBar').style.background = dColor;
+
+    const zone = document.getElementById('zoneLabel');
+    if (data.k > 80) {
+      zone.textContent = 'OVERBOUGHT'; zone.className = 'zone-label zone-overbought';
+    } else if (data.k < 20) {
+      zone.textContent = 'OVERSOLD'; zone.className = 'zone-label zone-oversold';
+    } else {
+      zone.textContent = 'NEUTRAL'; zone.className = 'zone-label zone-neutral';
+    }
+  }
+
+  // Signals
+  if (data.signals && data.signals.length) {
+    const list = document.getElementById('signalList');
+    list.innerHTML = data.signals.map(s =>
+      `<div class="signal-item">
+        <span class="time">${s.time}</span>
+        <span class="type ${s.signal.toLowerCase()}">${s.signal}</span>
+        <span>@ ${s.price.toFixed(2)}</span>
+        <span style="color:#666">K=${s.k.toFixed(1)} D=${s.d.toFixed(1)}</span>
+      </div>`
+    ).reverse().join('');
+  }
+
+  document.getElementById('lastUpdate').textContent =
+    'Last update: ' + new Date().toISOString().slice(11, 19) + ' UTC';
+}
+
+// Poll every 2 seconds
+setInterval(pollStatus, 2000);
+pollStatus();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+============================================================
+  NQ STOCHASTIC SLOW — BACKTEST REPORT
+============================================================
+  Period:         2026-03-16 → 2026-04-12
+  Total Bars:     26,390
+  Strategy:       Stoch Slow (14,3,3) OB/OS 80/20
+  Slippage:       simulated in fills
+  Costs:          net of configured commissions
+
+─── PERFORMANCE ───
+  Total PnL:      $472,465.00
+  Total Trades:   727
+  Win Rate:       97.0%
+  Profit Factor:  165.62
+
+  Avg Win:        $674.23
+  Avg Loss:       $-130.45
+  Largest Win:    $14,465.00
+  Largest Loss:   $-560.00
+
+  Max Drawdown:   $560.00
+  Max Runup:      $472,465.00
+  Avg Bars Held:  16.6
+
+─── BREAKDOWN ───
+  Long Trades:    364 (354 wins)
+  Short Trades:   363 (351 wins)
+  Winners:        705
+  Losers:         22
+============================================================
